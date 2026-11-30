@@ -17,6 +17,9 @@ jobs:
           - os: ubuntu-22.04
             name: mylt-linux
             artifact: dist/mylt-linux.zip
+          - os: ubuntu-24.04-arm
+            name: mylt-linux-arm64
+            artifact: dist/mylt-linux-arm64.zip
           - os: macos-15
             name: mylt-macos-arm64
             artifact: dist/mylt-macos-arm64.zip
@@ -45,7 +48,7 @@ jobs:
         run: pyinstaller --onefile --name ${{ matrix.name }} app.py
 
       - name: Package Linux AppImage
-        if: runner.os == 'Linux'
+        if: matrix.os == 'ubuntu-22.04'
         run: |
           mkdir -p AppDir/usr/bin
           mv dist/${{ matrix.name }} AppDir/usr/bin/mylt
@@ -89,6 +92,13 @@ jobs:
           ARCH=x86_64 ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir "dist/My-Little-Terminal-x86_64.AppImage"
           chmod +x "dist/My-Little-Terminal-x86_64.AppImage"
           cd dist && zip -r ${{ matrix.name }}.zip My-Little-Terminal-x86_64.AppImage
+
+      - name: Package Linux ARM64 binary
+        if: matrix.os == 'ubuntu-24.04-arm'
+        run: |
+          mv dist/${{ matrix.name }} dist/mylt
+          chmod +x dist/mylt
+          cd dist && zip -r ${{ matrix.name }}.zip mylt
 
       - name: Package macOS binary
         if: runner.os == 'macOS'
