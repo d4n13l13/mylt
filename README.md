@@ -2,7 +2,7 @@
 
 **My Little Terminal** is a lightweight cross-platform terminal SSH manager with custom remote aliases & functions.
 
-`mylt` is a small, fast terminal app for **Linux, macOS, and Windows** to manage and launch SSH connections without a bloated GUI — strictly following the **KISS principle**.
+`mylt` is a small, fast terminal app for **Linux, macOS, and Windows** to manage and launch SSH connections without a bloated GUI — following the **KISS principle**.
 
 ---
 
@@ -40,3 +40,9 @@ upd() {
     sudo apt-get update && sudo apt-get full-upgrade -y && sudo apt-get autoremove --purge -y && sudo apt-get autoclean
   fi
 }
+```
+---
+
+## Support & Feedback
+
+Questions, ideas, or feedback? Join the discussion in the [BoxPirates Support Forum](https://www.boxpirates.to/index.php?thread/215005-my-little-terminal-mylt-%E2%80%93-schlanker-ssh-manager-f%C3%BCr-das-terminal-linux-macos-win/).
