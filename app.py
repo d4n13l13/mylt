@@ -14,7 +14,7 @@ except ImportError:
     certifi = None
 
 
-VERSION = "0.5"
+VERSION = "0.6"
 CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".mylt")
 os.makedirs(CONFIG_DIR, exist_ok=True)
 HOSTS_FILE = os.path.join(CONFIG_DIR, "hosts.json")
@@ -23,6 +23,8 @@ USERRC_FILE = os.path.join(CONFIG_DIR, "user_rc")
 GREEN = "\033[92m"
 MAGENTA = "\033[35m"
 RED = "\033[31m"
+CYAN = "\033[36m"
+DIM = "\033[2m"
 RESET = "\033[0m"
 
 def clear_screen():
@@ -35,9 +37,9 @@ def message(text, seconds=1):
 def title(text):
     clear_screen()
     width = shutil.get_terminal_size().columns
-    print("=" * width)
-    print(f"{text:^{width}}")
-    print("=" * width)
+    print(f"{DIM}{'=' * width}{RESET}")
+    print(f"{CYAN}{text:^{width}}{RESET}")
+    print(f"{DIM}{'=' * width}{RESET}")
     print()
 
 def main_menu():
@@ -110,15 +112,17 @@ def build_remote_cmd():
     
     aliases_block = "\n".join(alias_lines)
     return (
-        "cat << 'EOF' > /tmp/mylt_rc\n"
+        "export RC=\"/tmp/.mylt_rc_$$\"\n"
+        "cat << 'EOF' > \"$RC\"\n"
         "[ -f /etc/profile ] && . /etc/profile\n"
         "[ -f ~/.profile ] && . ~/.profile\n"
         "[ -f ~/.bashrc ] && . ~/.bashrc\n"
         f"{aliases_block}\n"
+        "trap 'rm -f \"$RC\"' 0\n"
         "EOF\n"
         "if command -v bash >/dev/null 2>&1; then "
-        "exec bash --rcfile /tmp/mylt_rc; "
-        "else ENV=/tmp/mylt_rc exec sh; fi"
+        "exec bash --rcfile \"$RC\"; "
+        "else ENV=\"$RC\" exec sh; fi"
     )
 
 def build_ssh_args(host, extra_opts=None):
@@ -194,18 +198,20 @@ def host_menu():
         if not hosts:
             print("No hosts available. Please add a host first.")
         else:
+            print("Hosts:")
             for idx, host in enumerate(hosts, start=1):
                 fav_marker = f"{MAGENTA} *{RESET}" if host.get("favorite", False) else ""
-                print(f"[{idx}]{fav_marker} {host['name']} ({host['ip']})")
+                print(f" [{idx}]{fav_marker} {host['name']} ({host['ip']})")
                 quick_select[str(idx)] = host
                 quick_select[host["name"].lower()] = host
 
         print()
-        print("[a] Add Host")
-        print("[e] Edit Host")
-        print("[f] Mark/Unmark Favorite")
-        print("[d] Delete Host")
-        print("[b] Back to Main Menu")
+        print("Menu:")
+        print(" [a] Add Host")
+        print(" [e] Edit Host")
+        print(" [f] Mark/Unmark Favorite")
+        print(" [d] Delete Host")
+        print(" [b] Back to Main Menu")
         print()
         choice = input("> Enter your choice: ").strip().lower()
 
@@ -375,15 +381,24 @@ def key_menu():
 
     while True:
         title(f"My Little Terminal v{VERSION} - Keys")
-        print("[c] Create SSH Key")
-        print("[s] Send Key to Host")
-        print("[b] Back to Main Menu")
+        key_status = f"{GREEN}Available{RESET}" if os.path.exists(f"{key_path}.pub") else "Not created yet"
+        print(f"SSH Key: {key_status}")
+        print()
+        print("Menu:")
+        print(" [c] Create SSH Key")
+        print(" [s] Send Key to Host")
+        print(" [b] Back to Main Menu")
         print()
         choice = input("> Enter your choice: ").lower()
 
         if choice == 'c':
             os.makedirs(os.path.dirname(key_path), exist_ok=True)
-            subprocess.run(["ssh-keygen", "-t", "rsa", "-b", "4096", "-f", key_path, "-N", ""])
+            result = subprocess.run(["ssh-keygen", "-t", "rsa", "-b", "4096", "-f", key_path])
+            if result.returncode == 0:
+                hosts = load_hosts()
+                for h in hosts:
+                    h["has_key"] = False
+                save_hosts(hosts)
             print()
             input("Press Enter to continue...")
         elif choice == 's':
@@ -464,14 +479,15 @@ def snippet_menu():
         if not snippets:
             print("No Aliases & Functions available. Please add Aliases & Functions first.")
         else:
+            print("Aliases & Functions:")
             for idx, snippet in enumerate(snippets, start=1):
-                print(f"[{idx}] {snippet['name']}")
+                print(f" [{idx}] {snippet['name']}")
         print()
         print("Menu:")
-        print("[a] Add Aliases & Functions")
-        print("[e] Edit Aliases & Functions")
-        print("[d] Delete Aliases & Functions")
-        print("[b] Back to Main Menu")
+        print(" [a] Add Aliases & Functions")
+        print(" [e] Edit Aliases & Functions")
+        print(" [d] Delete Aliases & Functions")
+        print(" [b] Back to Main Menu")
         print()
         choice = input("> Enter your choice: ").lower()
 
@@ -524,11 +540,15 @@ def edit_snippet():
 
     for idx, snippet in enumerate(snippets, start=1):
         print(f"[{idx}] {snippet['name']} -> {snippet['cmd']}")
+
+    print("[b] Back")
     print()
 
     try:
         while True:
             choice = input("Enter Aliases & Functions number to edit: ").strip()
+            if choice == 'b':
+                    return
             if choice.isdigit() and 1 <= int(choice) <= len(snippets):
                 snippet = snippets[int(choice) - 1]
                 break
@@ -577,9 +597,16 @@ def delete_snippet():
 def update_menu():
     while True:
         title(f"My Little Terminal v{VERSION} - Info & Support")
-        print("[c] Check for New Version")
-        print("[s] Open Support Forum")
-        print("[b] Back to Main Menu")
+        snippets = load_snippets()
+        has_user_rc = any(os.path.exists(p) for p in (USERRC_FILE, f"{USERRC_FILE}.txt"))
+
+        print(f"Config:  {CONFIG_DIR}")
+        print(f"Aliases: {len(snippets)} | user_rc: {'Yes' if has_user_rc else 'No'}")
+        print()
+        print("Menu:")
+        print(" [c] Check for New Version")
+        print(" [s] Open Support Forum")
+        print(" [b] Back to Main Menu")
         print()
         choice = input("> Enter your choice: ").lower()
 
@@ -624,6 +651,23 @@ def check_updates():
     print()
     input("Press Enter to continue...")
 
-
 if __name__ == "__main__":
-    main_menu()
+    if len(sys.argv) > 1:
+        query = " ".join(sys.argv[1:]).strip().lower()
+        hosts = load_hosts()
+        favorites = [host for host in hosts if host.get("favorite", False)]
+        host_names = {host["name"].lower(): host for host in hosts}
+
+        try:
+            if query.isdigit() and 1 <= int(query) <= len(favorites):
+                connect_host(favorites[int(query) - 1])
+            elif query in host_names:
+                connect_host(host_names[query])
+            else:
+                print(f"{RED}Host '{query}' not found.{RESET}")
+                sys.exit(1)
+        except KeyboardInterrupt:
+            print()
+            message("Operation cancelled.")
+    else:
+        main_menu()
