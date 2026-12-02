@@ -14,7 +14,11 @@ if [ "$OS" = "Darwin" ]; then
     unzip -qo /tmp/mylt.zip -d /Applications/
     ln -sf "/Applications/My Little Terminal.app/Contents/MacOS/mylt-bin" "$HOME/.local/bin/mylt"
 elif [ "$OS" = "Linux" ]; then
-    [ "$ARCH" = "aarch64" ] && ASSET="mylt-linux-arm64.zip" || ASSET="mylt-linux.zip"
+    if [ "$ARCH" = "aarch64" ] || [ "$ARCH" = "arm64" ]; then
+        ASSET="mylt-linux-arm64.zip"
+    else
+        ASSET="mylt-linux.zip"
+    fi
     curl -fsSL "https://github.com/$REPO/releases/latest/download/$ASSET" -o /tmp/mylt.zip
     unzip -qo /tmp/mylt.zip -d "$HOME/.local/bin/"
     [ -f "$HOME/.local/bin/My-Little-Terminal-x86_64.AppImage" ] && mv "$HOME/.local/bin/My-Little-Terminal-x86_64.AppImage" "$HOME/.local/bin/mylt"
@@ -26,7 +30,7 @@ rm -f /tmp/mylt.zip
 if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
     echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc" 2>/dev/null || true
     echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc" 2>/dev/null || true
-    echo "mylt installed! Please open a new terminal window to use 'mylt'."
+    echo "mylt installed! Please open a new terminal window (or run 'source ~/.bashrc') to use 'mylt'."
 else
     echo "mylt has been successfully installed!"
 fi
