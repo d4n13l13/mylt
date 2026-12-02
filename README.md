@@ -6,7 +6,6 @@
 
 <img width="852" height="616" alt="mylt-v0 5" src="https://github.com/user-attachments/assets/2af22a15-93d5-4a09-a73c-168494da6f43" />
 
-
 ---
 
 ## Features
@@ -21,11 +20,31 @@
 
 ---
 
+## Installation & Update
+
+**macOS & Linux:**
+```bash
+curl -fsSL [https://raw.githubusercontent.com/d4n13l13/mylt/main/install.sh](https://raw.githubusercontent.com/d4n13l13/mylt/main/install.sh) | bash
+```
+
+**Windows (PowerShell):**
+```powershell
+irm [https://raw.githubusercontent.com/d4n13l13/mylt/main/install.ps1](https://raw.githubusercontent.com/d4n13l13/mylt/main/install.ps1) | iex
+```
+
+To update to the latest release, simply run the same command again.
+
+*(Alternatively, download the standalone binaries manually from the [Releases](https://github.com/d4n13l13/mylt/releases) page or run `python3 app.py` directly.)*
+
+---
+
 ## Quick Start
 
-1. Download the binary for your OS from the [Releases](https://github.com/d4n13l13/mylt/releases) page (or run `python3 app.py` directly).
-2. Launch `mylt` in your terminal.
-3. Press `[h]` to add your first host, or `[k]` to create and deploy an SSH key.
+- Launch `mylt` in your terminal (or double-click the app) to open the main menu.
+- Press `[h]` to add your first host, or `[k]` to create and deploy an SSH key.
+- Connect directly from anywhere in your terminal:
+  - `mylt <hostname>` — connect directly to a saved host
+  - `mylt <number>` — connect directly to a favorite by its list number
 
 ---
 
