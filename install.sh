@@ -28,9 +28,17 @@ fi
 rm -f /tmp/mylt.zip
 
 if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
-    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc" 2>/dev/null || true
-    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc" 2>/dev/null || true
-    echo "mylt installed! Please open a new terminal window (or run 'source ~/.bashrc') to use 'mylt'."
+    SHELL_NAME="$(basename "$SHELL")"
+    if [ "$SHELL_NAME" = "zsh" ]; then
+        RC_FILE="$HOME/.zshrc"
+    else
+        RC_FILE="$HOME/.bashrc"
+    fi
+
+    if ! grep -qs '\.local/bin' "$RC_FILE" 2>/dev/null; then
+        echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$RC_FILE"
+    fi
+    echo "mylt installed! Please restart your terminal or run 'source $RC_FILE' to use 'mylt'."
 else
     echo "mylt has been successfully installed!"
 fi
