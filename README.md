@@ -4,7 +4,7 @@
 
 `mylt` is a small, fast terminal app for **Linux, macOS, and Windows** to manage and launch SSH connections without a bloated GUI — following the **KISS principle**.
 
-<img width="852" height="616" alt="mylt-v0 5" src="https://github.com/user-attachments/assets/2af22a15-93d5-4a09-a73c-168494da6f43" />
+<img width="852" height="616" alt="mylt-v0 6" src="https://github.com/user-attachments/assets/5ef30eb9-00a4-477b-ab28-75ee50946811" />
 
 ---
 
