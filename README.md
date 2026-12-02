@@ -24,12 +24,12 @@
 
 **macOS & Linux:**
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/d4n13l13/mylt/main/install.sh](https://raw.githubusercontent.com/d4n13l13/mylt/main/install.sh) | bash
+curl -fsSL https://raw.githubusercontent.com/d4n13l13/mylt/main/install.sh (https://raw.githubusercontent.com/d4n13l13/mylt/main/install.sh) | bash
 ```
 
 **Windows (PowerShell):**
 ```powershell
-irm [https://raw.githubusercontent.com/d4n13l13/mylt/main/install.ps1](https://raw.githubusercontent.com/d4n13l13/mylt/main/install.ps1) | iex
+irm https://raw.githubusercontent.com/d4n13l13/mylt/main/install.ps1](https://raw.githubusercontent.com/d4n13l13/mylt/main/install.ps1) | iex
 ```
 
 To update to the latest release, simply run the same command again.
