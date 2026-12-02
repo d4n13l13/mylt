@@ -7,7 +7,7 @@ $Url = "https://github.com/d4n13l13/mylt/releases/latest/download/mylt-windows.z
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 Invoke-WebRequest -Uri $Url -OutFile $ZipPath
 Expand-Archive -Path $ZipPath -DestinationPath $InstallDir -Force
-Rename-Item -Path "$InstallDir\mylt-windows.exe" -NewName "mylt.exe" -Force
+Move-Item -Path "$InstallDir\mylt-windows.exe" -Destination "$InstallDir\mylt.exe" -Force
 Remove-Item $ZipPath -Force
 
 $UserPath = [Environment]::GetEnvironmentVariable("Path", "User")
