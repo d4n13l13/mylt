@@ -34,7 +34,7 @@ irm https://raw.githubusercontent.com/d4n13l13/mylt/main/install.ps1 | iex
 
 To update to the latest release, simply run the same command again.
 
-*(Alternatively, download the standalone binaries manually from the [Releases](https://github.com/d4n13l13/mylt/releases) page or run `python3 app.py` directly.)*
+*(Alternatively, download the standalone binaries manually from the [Releases](https://github.com/d4n13l13/mylt/releases) page.)*
 
 ---
 
