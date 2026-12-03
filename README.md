@@ -14,7 +14,7 @@
 - **SSH Key Handling:** Generate 4096-bit RSA keys and deploy your public key to any host with a single selection.
 - **Aliases & Functions (Built-in):** Store frequently used commands or simple shell functions directly inside the app and take them with you to every host.
 - **Custom `user_rc` (Power Users):** Drop your own `user_rc` (or `user_rc.txt`) into `~/.mylt/` and use it just like a `.bashrc` — bringing your personal toolbox to every server without touching permanent files on the remote system.
-- **Zero-Trace Remote Injection:** Combines your saved aliases and `user_rc` into `/tmp/mylt_rc` on connect, supporting both `bash` and BusyBox `ash`/`sh` (ideal for Dreambox/Enigma2, Raspberry Pi, and Linux servers).
+- **Zero-Trace Remote Injection:** Combines your saved aliases and `user_rc` into `/tmp/.mylt_rc_$$` on connect, supporting both `bash` and BusyBox `ash`/`sh` (ideal for Dreambox/Enigma2, Raspberry Pi, and Linux servers).
 - **Smart SSH Troubleshooting:** Automatically detects changed remote host keys (offering one-click `ssh-keygen -R` cleanup) and enables legacy `ssh-rsa` support per host when connecting to older devices.
 - **Portable Plain-Text Config:** All settings (`hosts.json`, `aliases.json`, `user_rc`) live in `~/.mylt/` for easy backup or transfer across machines.
 
