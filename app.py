@@ -9,12 +9,17 @@ import webbrowser
 import sys
 
 try:
+    import readline
+except ImportError:
+    pass
+
+try:
     import certifi
 except ImportError:
     certifi = None
 
 
-VERSION = "0.6"
+VERSION = "0.7"
 CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".mylt")
 os.makedirs(CONFIG_DIR, exist_ok=True)
 HOSTS_FILE = os.path.join(CONFIG_DIR, "hosts.json")
@@ -80,6 +85,8 @@ def main_menu():
                 connect_host(favorites[int(choice) - 1])
             elif choice in host_names:
                 connect_host(host_names[choice])
+            elif "@" in choice:
+                quick_connect(choice)
             else:
                 message(f"{RED}Invalid choice. Please try again.{RESET}")
         except KeyboardInterrupt:
@@ -189,6 +196,21 @@ def connect_host(host):
                 return
 
     message("Connection closed.")
+
+def quick_connect(raw):
+    try:
+        parts = raw.split()
+        port = parts[1] if len(parts) == 3 and parts[0] == "-p" else None
+        target = parts[2] if port else raw
+        user, rest = target.split("@", 1)
+        ip, p = rest.split(":", 1) if ":" in rest else (rest, "22")
+        if not user or not ip:
+            raise ValueError
+        connect_host({"name": target, "ip": ip, "user": user, "port": int(port or p)})
+    except ValueError:
+        message(f"{RED}Invalid choice. Please try again.{RESET}")
+
+
 
 def host_menu():
     while True:
@@ -663,6 +685,8 @@ if __name__ == "__main__":
                 connect_host(favorites[int(query) - 1])
             elif query in host_names:
                 connect_host(host_names[query])
+            elif "@" in query:
+                quick_connect(query)
             else:
                 print(f"{RED}Host '{query}' not found.{RESET}")
                 sys.exit(1)
