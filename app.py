@@ -19,7 +19,7 @@ except ImportError:
     certifi = None
 
 
-VERSION = "0.7"
+VERSION = "0.8"
 CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".mylt")
 os.makedirs(CONFIG_DIR, exist_ok=True)
 HOSTS_FILE = os.path.join(CONFIG_DIR, "hosts.json")
@@ -127,10 +127,11 @@ def build_remote_cmd():
         f"{aliases_block}\n"
         "trap 'rm -f \"$RC\"' 0\n"
         "EOF\n"
-        "if command -v bash >/dev/null 2>&1; then "
-        "exec bash --rcfile \"$RC\"; "
-        "else ENV=\"$RC\" exec sh; fi"
+        "if command -v bash >/dev/null 2>&1 && bash --version 2>&1 | grep -qi 'GNU bash'; then "
+        "exec bash --rcfile \"$RC\" -i; "
+        "else ENV=\"$RC\" exec sh -i; fi"
     )
+
 
 def build_ssh_args(host, extra_opts=None):
     args = ["ssh", "-p", str(host["port"])]
