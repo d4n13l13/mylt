@@ -1,5 +1,7 @@
 $ErrorActionPreference = "Stop"
 
+if (Get-Process mylt -ErrorAction SilentlyContinue) { Write-Host "Please close mylt first."; exit 1 }
+
 $InstallDir = "$env:LOCALAPPDATA\mylt"
 $ZipPath = "$env:TEMP\mylt-windows.zip"
 $Url = "https://github.com/d4n13l13/mylt/releases/latest/download/mylt-windows.zip"
@@ -17,3 +19,4 @@ if ($UserPath -notlike "*$InstallDir*") {
 } else {
     Write-Host "mylt has been successfully updated!"
 }
+
