@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 
-if (Get-Process mylt -ErrorAction SilentlyContinue) { Write-Host "Please close mylt first."; exit 1 }
+if (Get-Process mylt -ErrorAction SilentlyContinue) { Write-Host "Please close mylt first."; return }
 
 $InstallDir = "$env:LOCALAPPDATA\mylt"
 $ZipPath = "$env:TEMP\mylt-windows.zip"
