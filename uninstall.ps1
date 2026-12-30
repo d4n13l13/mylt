@@ -5,7 +5,6 @@ if (Get-Process mylt -ErrorAction SilentlyContinue) { Write-Host "Please close m
 $InstallDir = "$env:LOCALAPPDATA\mylt"
 $DirsToRemove = @(
     $InstallDir,
-    "$env:APPDATA\mylt",
     "$env:USERPROFILE\.mylt"
 )
 
