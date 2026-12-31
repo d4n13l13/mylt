@@ -19,7 +19,7 @@ except ImportError:
     certifi = None
 
 
-VERSION = "0.8"
+VERSION = "0.9"
 CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".mylt")
 os.makedirs(CONFIG_DIR, exist_ok=True)
 HOSTS_FILE = os.path.join(CONFIG_DIR, "hosts.json")
@@ -134,7 +134,12 @@ def build_remote_cmd():
 
 
 def build_ssh_args(host, extra_opts=None):
-    args = ["ssh", "-p", str(host["port"])]
+    args = [
+        "ssh",
+        "-p", str(host["port"]),
+        "-o", "ConnectTimeout=10",
+        "-o", "ConnectionAttempts=1",
+    ]
     if host.get("legacy_ssh"):
         args.extend([
             "-o", "HostKeyAlgorithms=+ssh-rsa",
@@ -143,6 +148,7 @@ def build_ssh_args(host, extra_opts=None):
     if extra_opts:
         args.extend(extra_opts)
     return args
+
 
 def connect_host(host):
     if not host.get("user") or not host.get("ip"):
