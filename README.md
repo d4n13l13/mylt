@@ -66,6 +66,21 @@ upd() {
 
 ---
 
+## Uninstall
+
+Not for you? You can completely remove `mylt` and its configuration (`~/.mylt/`) from your system at any time.
+
+**macOS & Linux:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/d4n13l13/mylt/main/uninstall.sh | bash
+```
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/d4n13l13/mylt/main/uninstall.ps1 | iex
+```
+
+---
+
 ## Support & Feedback
 
 Questions, ideas, or feedback? Join the discussion in the [BoxPirates Support Forum](https://www.boxpirates.to/index.php?thread/215005-my-little-terminal-mylt-%E2%80%93-schlanker-ssh-manager-f%C3%BCr-das-terminal-linux-macos-win/).
